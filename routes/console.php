@@ -19,3 +19,22 @@ Artisan::command('demandes:competence {code}', function () {
     ])->all());
     return 0;
 })->purpose('Lister les demandes nécessitant une compétence');
+
+Artisan::command('compte:creer {email}', function () {
+    $email = $this->argument('email');
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || \App\Models\User::where('email', $email)->exists()) {
+        $this->error('Adresse invalide ou déjà utilisée.');
+        return 1;
+    }
+    $password = $this->secret('Choisissez un mot de passe de 12 caractères minimum');
+    if (mb_strlen((string) $password) < 12) {
+        $this->error('Mot de passe trop court.');
+        return 1;
+    }
+    $user = new \App\Models\User();
+    $user->email = $email;
+    $user->password = \Illuminate\Support\Facades\Hash::make($password);
+    $user->save();
+    $this->info('Compte créé.');
+    return 0;
+})->purpose('Créer un compte local');
