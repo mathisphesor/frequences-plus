@@ -6,10 +6,17 @@ use Illuminate\Http\Request;
 
 class DemandeController
 {
-    public function index()
+    public function index(Request $request)
     {
-        $demandes = Demande::orderByDesc('date_demande')->orderByDesc('id')->get();
-        return view('demandes.index', compact('demandes'));
+        $competences = \App\Models\Competence::orderBy('code')->get();
+        $code = $request->query('code');
+        $inconnu = $code !== null && (!is_string($code) || !$competences->containsStrict('code', $code));
+        $demandes = match (true) {
+            $inconnu => collect(),
+            $code === null => Demande::orderByDesc('date_demande')->orderByDesc('id')->get(),
+            default => Demande::necessitant($code),
+        };
+        return view('demandes.index', compact('demandes', 'competences', 'code', 'inconnu'));
     }
 
     public function show(Demande $demande)

@@ -2,7 +2,15 @@
 @section('titre', 'Demandes d’intervention')
 @section('contenu')
 <p><a href="{{ route('demandes.create') }}">Ajouter une demande</a></p>
-@if($demandes->isEmpty())<p>Aucune demande.</p>
+<form method="get" action="{{ route('demandes.index') }}">
+<label for="code">Compétence nécessaire</label>
+<select id="code" name="code"><option value="">Toutes les compétences</option>
+@foreach($competences as $competence)
+<option value="{{ $competence->code }}" @selected($code === $competence->code)>{{ $competence->code }} · {{ $competence->libelle }}</option>
+@endforeach
+</select> <button>Filtrer</button></form>
+@if($inconnu)<p>Compétence inconnue.</p>
+@elseif($demandes->isEmpty())<p>Aucune demande.</p>
 @else
 <table><thead><tr><th>N°</th><th>Client</th><th>Date</th><th>Prestations</th></tr></thead><tbody>
 @foreach($demandes as $demande)
