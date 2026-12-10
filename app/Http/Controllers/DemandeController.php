@@ -25,6 +25,12 @@ class DemandeController
         return view('demandes.show', compact('demande'));
     }
 
+    public function destroy(Demande $demande)
+    {
+        $demande->delete();
+        return redirect()->route('demandes.index')->with('message', 'Demande supprimée.');
+    }
+
     public function create()
     {
         return view('demandes.create');

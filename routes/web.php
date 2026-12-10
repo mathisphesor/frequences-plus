@@ -9,6 +9,6 @@ Route::post('/connexion', [SessionController::class, 'store'])->middleware('thro
 
 Route::middleware('auth')->group(function () {
     Route::redirect('/', '/demandes');
-    Route::resource('demandes', DemandeController::class)->only(['index', 'create', 'store', 'show']);
+    Route::resource('demandes', DemandeController::class)->only(['index', 'create', 'store', 'show', 'destroy']);
     Route::post('/deconnexion', [SessionController::class, 'destroy'])->name('logout');
 });

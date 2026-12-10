@@ -11,4 +11,8 @@
 </ul>
 @empty<p>Aucune prestation enregistrée.</p>@endforelse
 <p><a href="{{ route('demandes.index') }}">Retour aux demandes</a></p>
+<form method="post" action="{{ route('demandes.destroy', $demande) }}" onsubmit="return confirm('Supprimer cette demande et toutes ses prestations ?')">
+@csrf @method('DELETE')
+<button>Supprimer la demande</button>
+</form>
 @endsection

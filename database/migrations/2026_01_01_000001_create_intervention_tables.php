@@ -13,7 +13,7 @@ return new class extends Migration {
         });
         Schema::create('prestations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('demande_id')->constrained('demandes');
+            $table->foreignId('demande_id')->constrained('demandes')->cascadeOnDelete();
             $table->string('libelle');
             $table->decimal('prix', 9, 2);
         });
@@ -24,7 +24,7 @@ return new class extends Migration {
         });
         Schema::create('competence_prestation', function (Blueprint $table) {
             $table->foreignId('competence_id')->constrained('competences');
-            $table->foreignId('prestation_id')->constrained('prestations');
+            $table->foreignId('prestation_id')->constrained('prestations')->cascadeOnDelete();
             $table->primary(['competence_id', 'prestation_id']);
         });
     }
