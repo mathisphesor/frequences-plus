@@ -3,25 +3,28 @@ Mini-projet Laravel 12 • BTS SIO SLAM • Sujet 7
 
 Une demande représente l'appel d'un client. Elle regroupe les prestations à réaliser. Le responsable filtre les demandes par compétence pour décider lesquelles confier à un technicien. Le sujet porte sur cette recherche. Il ne prévoit aucune table de techniciens ni d'affectations.
 
-## 1. Démarrer sur Windows
+## 1. Installation depuis GitHub
 
-Extraire l'archive dans un dossier de travail. Ouvrir PowerShell dans le dossier contenant `artisan` et `composer.json`. Prérequis : PHP 8.2 ou supérieur compatible avec Laravel 12, Composer 2 et les extensions habituelles de Laravel, dont mbstring, openssl, PDO et pdo_sqlite. Avec WampServer, vérifier le PHP utilisé par le terminal avec `php --ini`. Sur un poste équipé de Wamp 8.3.28 au chemin habituel, on peut sélectionner PHP pour ce terminal avec `$env:Path = "C:\wamp64\bin\php\php8.3.28;" + $env:Path`. Pour Composer, installer Composer-Setup depuis https://getcomposer.org/download/ en sélectionnant ce même php.exe si la commande manque.
-
-Dans une copie neuve, exécuter dans l'ordre :
+Prérequis : PHP 8.2 ou supérieur, Composer 2, PostgreSQL et les extensions PHP de Laravel, dont mbstring, openssl, pdo_pgsql et pdo_sqlite (pour les tests en mémoire). Vérifier les extensions avec `php -m`.
 
 ```powershell
-php -v
-composer --version
+git clone https://github.com/mathisphesor/frequences-plus.git
+cd frequences-plus
 Copy-Item .env.example .env
-New-Item -ItemType File database/database.sqlite
 composer install
 php artisan key:generate
-php artisan migrate --seed
+```
+
+Dans pgAdmin, créer une base vide nommée `frequences_plus` et attribuer sa propriété au compte PostgreSQL utilisé par Laravel. Dans le fichier local `.env`, renseigner DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME et DB_PASSWORD. Conserver DB_CONNECTION=pgsql. Le dépôt exclut le fichier .env.
+
+Pour installer la structure et les exemples, lancer `php artisan migrate --seed`. L'autre option consiste à exécuter `database/Frequences_Plus_PostgreSQL.sql` dans une base vide avec pgAdmin ou PhpStorm. Choisir une seule de ces méthodes. Le script SQL inclut les exemples et l'historique des migrations.
+
+```powershell
 php artisan compte:creer mathis@example.test
 php artisan serve
 ```
 
-La commande de création te demande de choisir un mot de passe de 12 caractères minimum. Sa saisie reste masquée. Ouvre http://127.0.0.1:8000, puis connecte-toi avec cette adresse et ton mot de passe. Garde le serveur ouvert. Pour les commandes suivantes, utilise un second terminal dans le projet. Pour redémarrer plus tard, il suffit de relancer `php artisan serve`. SQLite stocke les données dans `database/database.sqlite`. Les vues Blade et leur CSS fonctionnent sans étape npm. Composer télécharge les dépendances lors de la première installation. Il génère aussi composer.lock, à conserver dans le dépôt après installation.
+Choisir un mot de passe de 12 caractères minimum. Ouvrir http://127.0.0.1:8000 et se connecter avec le compte créé. Conserver le serveur ouvert pour la démonstration et lancer les commandes de test dans un second terminal à la racine du projet.
 
 ## 2. Comprendre les tables
 
@@ -106,25 +109,3 @@ Le script refait les migrations sur une base SQLite en mémoire, vérifie le tri
 | 2:25–3:35 | Filtrer RES-N1 sur le site, lancer la commande, puis ouvrir la méthode commune. Expliquer pourquoi le garage apparaît une fois. |
 | 3:35–4:25 | Supprimer le garage dans le jeu de démonstration. Refaire le filtre et montrer que Cabinet Roussel utilise encore RES-N1. |
 | 4:25–5:00 | Se déconnecter, montrer la protection de la liste et conclure sur l'utilité pour le responsable technique. |
-
-## 9. GitHub et Moodle
-
-L'archive contient les sources et un fichier `historique.bundle`. Pour récupérer un vrai dépôt Git avec les commits des paliers et le tag `rendu`, ouvrir PowerShell dans le dossier qui contient le bundle puis exécuter :
-
-```powershell
-git clone historique.bundle frequences-plus-git
-cd frequences-plus-git
-git log --oneline --decorate
-git tag --list rendu
-```
-
-Créer un dépôt GitHub vide depuis ton compte. Remplacer TON-COMPTE par ton identifiant et adapter le nom si nécessaire. Depuis la copie clonée, utiliser :
-
-```powershell
-git remote set-url origin https://github.com/TON-COMPTE/frequences-plus.git
-git push -u origin main
-git push origin rendu
-```
-
-Vérifier sur GitHub que le tag rendu est visible et que l'enseignant a accès au dépôt, puis déposer son URL sur Moodle. Si tu modifies les sources après le clonage, le tag fourni continue de désigner la version livrée dans l'archive. Vérifie la révision à rendre avant publication.
-
